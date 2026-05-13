@@ -14,11 +14,11 @@ class RoleSeeder extends Seeder
     public function run(): void
 {
     $roles = [
-        ['name' => 'pelanggan', 'display_name' => 'Pelanggan', 'description' => 'Customer/Buyer'],
-        ['name' => 'admin', 'display_name' => 'Admin', 'description' => 'System Administrator'],
-        ['name' => 'marketing', 'display_name' => 'Marketing', 'description' => 'Marketing Staff'],
-        ['name' => 'gm', 'display_name' => 'General Manager', 'description' => 'Operations Supervisor'],
-        ['name' => 'direktur', 'display_name' => 'Direktur', 'description' => 'Owner/Director'],
+        ['name' => 'pelanggan', 'guard_name' => 'pelanggan'],
+        ['name' => 'admin', 'guard_name' => 'admin'],
+        ['name' => 'marketing', 'guard_name' => 'marketing'],
+        ['name' => 'gm', 'guard_name' => 'gm'],
+        ['name' => 'direktur', 'guard_name' => 'direktur'],
     ];
 
         foreach ($roles as $role) {

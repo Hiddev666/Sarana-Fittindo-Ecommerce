@@ -9,15 +9,18 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\Marketing;
 use App\Http\Controllers\GM;
 use App\Http\Controllers\Direktur;
+use App\Http\Controllers\Pelanggan;
 
 // Public Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Auth Routes
 Route::get('/login', [AuthenticatedSessionController::class, 'create'])->middleware('guest')->name('login');
+Route::get('/', [Pelanggan\DashboardController::class, 'index'])->name('dashboard');
 
 // Pelanggan routes
-Route::middleware(['auth', 'role:pelanggan'])->group(function () {
+Route::middleware(['auth', 'role:pelanggan'])->prefix('pelanggan')->name('pelanggan.')->group(function () {
+    Route::get('/', [Pelanggan\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
@@ -48,10 +51,6 @@ Route::middleware(['auth', 'role:direktur'])->prefix('direktur')->name('direktur
     Route::get('/dashboard', [Direktur\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/strategic-reports', [Direktur\ReportController::class, 'strategic'])->name('reports.strategic');
 });
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

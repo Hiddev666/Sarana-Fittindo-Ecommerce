@@ -38,6 +38,11 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
+    public function hasRole($role)
+    {
+        return $this->role && $this->role->name === $role;
+    }
+
     // Cek apakah user adalah admin
     public function isAdmin()
     {
@@ -47,7 +52,7 @@ class User extends Authenticatable
     // Redirect berdasarkan role setelah login
     public function redirectBasedOnRole()
     {
-        return match($this->role->name) {
+        return match ($this->role->name) {
             'admin' => '/admin/dashboard',
             'marketing' => '/marketing/dashboard',
             'gm' => '/gm/dashboard',
